@@ -13,9 +13,10 @@ cases.forEach((el) => revealObserver.observe(el));
 
 // Highlight the active nav link based on which section is in view
 const navLinks = document.querySelectorAll('nav.sitenav a');
-const sections = document.querySelectorAll('section[id], .case[id]');
+const sections = document.querySelectorAll('section[id], .case[id], footer[id]');
 
 const navObserver = new IntersectionObserver((entries) => {
+  if (window.scrollY < 10) return;
   entries.forEach((entry) => {
     const id = entry.target.getAttribute('id');
     const link = document.querySelector(`nav.sitenav a[href="#${id}"]`);
