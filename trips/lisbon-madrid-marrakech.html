@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lisbon, Madrid &amp; Marrakech trip hub (demo)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#14213f;--soft:#53607c;--line:#dfe4ef;--card:#f3f6fc;--blue:#1746a2;--saf:#ffc145;--red:#b8401f;--sea:#cfe0f7;--land:#fff;--hot:#ffdf9b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;margin:0}
+h2{font-size:clamp(26px,5vw,36px);margin-bottom:14px}h3{font-size:22px}
+a{color:inherit}.wrap{max-width:1100px;margin:0 auto;padding:0 18px}section{padding:36px 0}
+.map{font-size:14px;font-weight:600;color:var(--red);text-decoration:none;white-space:nowrap}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:9px 16px;border-radius:12px;border:2px solid var(--blue);background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--blue);color:#fff}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:16px;padding:5px}.tabs button{flex:none}
+input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:#b8401f;margin:2px 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hero{background:var(--blue);color:#fff;padding:30px 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:end}
+.hero h1{font-size:clamp(38px,7vw,52px);font-weight:800}
+.hero p{color:#dbe6ff;max-width:34em}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 28px}
+.facts div{background:#0f3680;border-radius:10px;padding:9px 12px;font-size:14px}
+.facts b{display:block;font-size:13px;font-weight:500;color:#bcd0ff}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:720px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:0}}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 18px;border-bottom:1px solid var(--line);background:var(--bg)}
+nav a{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:10px 13px;border-radius:99px;background:var(--card)}
+#m{height:min(62vh,480px);min-height:360px;border-radius:16px;background:var(--sea);z-index:0;font:14px Inter,sans-serif}
+#m .land{fill:var(--land);stroke:#b9c8e2;stroke-width:.8}#m .hot{fill:var(--hot)}
+#m .fly{stroke:var(--red);stroke-width:3;fill:none}#m .ret{stroke:var(--blue);stroke-width:2.5;stroke-dasharray:7 7;fill:none}
+#m .walk{stroke:var(--red);stroke-width:2;stroke-dasharray:3 6;fill:none}
+.pin{display:grid;place-items:center;width:30px!important;height:30px!important;margin:-15px 0 0 -15px!important;border-radius:50%;background:#b8401f;color:#fff;border:2px solid #fff;font:700 13px Inter,sans-serif;box-shadow:0 2px 5px #0005}
+.pin.city{background:var(--blue)}
+#m .leaflet-tooltip{font:600 13px Inter,sans-serif;background:var(--bg);color:var(--ink);border:0;padding:3px 8px}#m .leaflet-tooltip::before{display:none}
+#m .leaflet-popup-content{font-size:14px;margin:14px 16px}#m .leaflet-popup-content a{color:var(--red);font-weight:600}
+#m .leaflet-bar a{color:var(--ink);width:40px;height:40px;line-height:40px;border-color:var(--line)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--soft);margin:12px 0 0}
+#flights{background:var(--saf)}
+#fl{list-style:none;margin:0;padding:0}
+#fl li{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-top:2px solid #14213f}
+#fl .r{font:600 20px/1.2 Fraunces,serif}#fl small{display:block;font:400 14px/1.45 Inter,sans-serif;margin-top:3px}#fl .p{font-weight:700;text-align:right}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;border-top:2px solid #14213f;padding-top:16px}
+.sum b{display:block;font:800 32px/1.1 Fraunces,serif}
+@media(max-width:520px){#fl li{grid-template-columns:minmax(0,1fr) auto}#fl .d{grid-column:1/-1;font-weight:600}}
+.sub{color:var(--soft);margin:4px 0 14px}.day h3{font-size:clamp(24px,4vw,30px)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.stops{list-style:none;margin:0 0 0 8px;padding:0;border-left:3px solid var(--saf)}
+.stops li{position:relative;padding:0 0 18px 22px}
+.stops li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--red)}
+.stops .t{font-size:14px;font-weight:700;color:var(--red)}.stops .n{font-weight:700}
+.stops p{margin:2px 0 0;color:var(--soft);font-size:15px}
+.note{background:var(--card);padding:12px 16px;border-radius:12px;font-size:15px;margin:6px 0 0}
+#book{background:var(--blue);color:#fff}
+.chk{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.chk label{display:flex;gap:12px;padding:13px 14px;border-radius:12px;height:100%;cursor:pointer}
+#book label{background:#0f3680}.chk small{display:block;font-size:14px}#book small{color:#cfdcff}#book input,#bring input{accent-color:#ffc145}
+.say{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;background:var(--card);border-radius:14px;padding:18px;margin-bottom:26px;font-size:15px}
+.say h3{font-size:20px;margin-bottom:6px}.say p{margin:0 0 6px}.say p:first-of-type{font-weight:600}
+.eat{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.eat ul{list-style:none;margin:8px 0 0;padding:0}.eat li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.eat label{display:flex;gap:10px;flex:1;cursor:pointer}.eat small{display:block;color:var(--soft);font-size:14px}
+#bring{background:#a83c1d;color:#fff}#bring label{background:#8c2f14;align-items:center}#bring .chk{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}#bring input{margin:0}
+.sf{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:26px}.sf ul{margin:8px 0 0;padding-left:18px}.sf li{margin-bottom:6px}
+footer{background:#0f3680;color:#dbe6ff;font-size:14px;padding:20px 0}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+ <div>
+  <h1>Lisbon, Madrid &amp; Marrakech</h1>
+  <p>A ten-night sample trip · Tiled hills and ocean views, Spanish art and late dinners, then a riad in the medina. Sample itinerary for a portfolio demo; nothing here is a real booking.</p>
+  <div class="facts">
+   <div><b>Flights, each</b>About $587, or $650–$700 with bags</div><div><b>From</b>Sample home airport</div>
+   <div><b>Nights</b>1 plane · 3 Lisbon · 2 Madrid · 3 Marrakech · 1 Madrid</div><div><b>Time zones</b>Madrid is 1 hr ahead of Lisbon and Marrakech</div>
+  </div>
+ </div>
+ <svg viewBox="0 0 400 290" role="img" aria-label="A yellow Lisbon tram, a Madrid palace and a Marrakech minaret in front of a setting sun">
+  <defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1746a2"/><stop offset="1" stop-color="#6f9bea"/></linearGradient></defs>
+  <rect width="400" height="290" fill="url(#s)"/><circle cx="262" cy="104" r="46" fill="#ffc145"/><path d="M0 190C60 140 105 170 150 182S250 132 400 172V290H0Z" fill="#4f7dd4"/>
+  <g><path d="M140 150h120v90H140Z" fill="#f5ead6"/><path d="M225 150h35v90h-35Z" fill="#dccdb1"/><path d="M182 150q18-38 36 0Z" fill="#8fa6c9"/><path d="M200 112v-14" stroke="#f5ead6" stroke-width="3"/><path d="M134 144h132v9H134Z" fill="#fff"/><g fill="#5f7599"><path d="M152 166h12v20h-12zM176 166h12v20h-12zM212 166h12v20h-12zM236 166h12v20h-12zM152 200h12v40h-12zM236 200h12v40h-12z"/><path d="M190 240v-30a10 10 0 0 1 20 0v30Z"/></g></g>
+  <g><path d="M306 84h48v156h-48Z" fill="#d9744c"/><path d="M336 84h18v156h-18Z" fill="#b8552f"/><path d="M302 78h56v10h-56Z" fill="#f0a07c"/><path d="M318 50h24v28h-24Z" fill="#d9744c"/><path d="M316 50q14-22 28 0Z" fill="#f0a07c"/><path d="M330 38V22" stroke="#ffc145" stroke-width="3"/><path d="M320 122v-14a8 8 0 0 1 16 0v14ZM320 170v-14a8 8 0 0 1 16 0v14Z" fill="#7d3218"/><path d="M282 196h118v50H282Z" fill="#c9633b"/><path d="M364 246v-24a11 11 0 0 1 22 0v24Z" fill="#7d3218"/></g>
+  <path d="M0 236H400V290H0Z" fill="#0f3680"/><path d="M0 268H400M0 277H400" stroke="#8fb0ff" stroke-width="2"/>
+  <g><path d="M22 172q0-12 12-12h112q12 0 12 12v78H22Z" fill="#ffc145"/><path d="M22 214h136v36H22Z" fill="#e9a21d"/><path d="M18 166h144v9H18Z" fill="#fff"/><g fill="#1c3e80"><path d="M32 182h22v26H32zM60 182h22v26H60zM88 182h22v26H88zM116 182h32v26h-32z"/></g><path d="M22 220h136" stroke="#fff" stroke-width="3"/><circle cx="142" cy="234" r="6" fill="#fff8dd"/><path d="M90 160 108 128M100 128h18" stroke="#fff" stroke-width="3"/><circle cx="54" cy="256" r="12" fill="#14213f"/><circle cx="126" cy="256" r="12" fill="#14213f"/><circle cx="54" cy="256" r="4" fill="#8fa6c9"/><circle cx="126" cy="256" r="4" fill="#8fa6c9"/></g>
+ </svg>
+</div></header>
+<nav aria-label="Sections"><a href="#route">Map</a><a href="#flights">Flights</a><a href="#days">Days</a><a href="#book">To book</a><a href="#eat">Eat &amp; drink</a><a href="#bring">Bring</a><a href="#safety">Entry &amp; safety</a></nav>
+<main>
+<section id="route"><div class="wrap"><h2>The route</h2><div class="tabs" id="views" role="group" aria-label="Map view"></div><div id="m" role="region" aria-label="Interactive trip map"></div><p class="key" id="key"></p></div></section>
+<section id="flights"><div class="wrap"><h2>Five flights, about $587 each</h2><ol id="fl"></ol>
+ <div class="sum"><div><b>~$587</b>per person, before bags</div><div><b>~$1,174</b>for two, before bags</div><div><b>$650–$700</b>realistic target each with bags</div></div>
+ <p>These are sample fares, not a quote. Book the long-haul ticket with the Lisbon stopover first, then Marrakech right after.</p></div></section>
+<section id="days"><div class="wrap"><h2>Day by day</h2><div class="tabs" role="group" id="tabs" aria-label="Days"></div><div id="dp" aria-live="polite"></div></div></section>
+<section id="book"><div class="wrap"><h2>Still to book</h2><ul class="chk" id="bl"></ul></div></section>
+<section id="eat"><div class="wrap"><h2>Eat &amp; drink, no shellfish</h2><div class="say">
+ <div><h3>Portugal</h3><p lang="pt">"Sem marisco, por favor."</p><p>Sample rule: no shellfish. Plenty of grilled fish, chicken and vegetable dishes to choose from.</p></div>
+ <div><h3>Spain</h3><p lang="es">"Sin mariscos. ¿Lleva gambas?"</p><p>Watch for prawns in paella and tapas. Go for tortilla, croquetas or grilled meats.</p></div>
+ <div><h3>Morocco</h3><p lang="fr">"Sans fruits de mer, s'il vous plaît."</p><p>Usually easier here: tagines, couscous and grilled skewers are mostly made without shellfish. Still ask.</p></div>
+</div><div class="eat" id="eg"></div></div></section>
+<section id="bring"><div class="wrap"><h2>Bring</h2><ul class="chk" id="br"></ul></div></section>
+<section id="safety"><div class="wrap"><h2>Entry &amp; safety</h2><div class="sf">
+ <div><h3>Entry on a U.S. passport</h3><ul><li>Portugal and Spain: no visa for a short visit. Have at least 3 months left on your passport after you leave Europe.</li><li>Check whether Europe's ETIAS authorization applies before you fly.</li><li>Morocco: no visa for 90 days or less. Have a blank passport page.</li></ul></div>
+ <div><h3>Emergency numbers</h3><ul><li>Portugal and Spain: <b>112</b></li><li>Morocco police: <b>19</b></li><li>Morocco ambulance and fire: <b>15</b></li></ul></div>
+ <div><h3>Staying safe</h3><ul><li>Check the current State Department advisory for each country.</li><li>Watch for pickpockets on Lisbon's tram 28, Madrid's metro and El Rastro.</li><li>In the medina, agree on prices before a taxi, guide, henna or photo. Ignore "that street is closed" offers.</li></ul></div>
+</div></div></section>
+</main>
+<footer><div class="wrap">Sample itinerary for a portfolio demo. Fares and names are examples, not real bookings. Map: Natural Earth. Checkboxes save on this device only.</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="land.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const gm=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const ml=(q,n)=>`<a class="map" href="${gm(q)}" target="_blank" rel="noopener" aria-label="Map: ${n}">Map ↗</a>`;
+let saved={};try{saved=JSON.parse(localStorage.getItem('demo-lmm')||'{}')}catch(e){}
+const cb=id=>`<input type="checkbox" id="${id}" ${saved[id]?'checked':''}>`;
+document.addEventListener('change',e=>{if(e.target.type=='checkbox'){saved[e.target.id]=e.target.checked;try{localStorage.setItem('demo-lmm',JSON.stringify(saved))}catch(x){}}});
+$('fl').innerHTML=[
+ ['Day 1','Home → Lisbon','Overnight. Stop in Lisbon for 3 nights.','$458 round trip'],
+ ['Day 5','Lisbon → Madrid','Same ticket, using a free Lisbon stopover.','Included'],
+ ['Day 7','Madrid → Marrakech','Separate ticket. Small personal bag only unless you add more.','€42.22'],
+ ['Day 10','Marrakech → Madrid','Separate ticket. The night in Madrid protects your flight home from delays.','€67.83'],
+ ['Day 11','Madrid → Home','Connecting in Lisbon. Same ticket as Day 1.','Included']
+].map(([d,r,s,p])=>`<li><span class="d">${d}</span><span class="r">${r}<small>${s}</small></span><span class="p">${p}</span></li>`).join('');
+const P={
+ 'Alfama':[38.7115,-9.1300,'Alfama Lisbon'],'Miradouro da Senhora do Monte':[38.7191,-9.1328,'Miradouro da Senhora do Monte Lisbon'],'Time Out Market':[38.7069,-9.1458,'Time Out Market Lisbon'],
+ 'Jerónimos Monastery':[38.6979,-9.2068,'Jeronimos Monastery Lisbon'],'Pastéis de Belém':[38.6975,-9.2032,'Pasteis de Belem Lisbon'],'Belém Tower':[38.6916,-9.2160,'Belem Tower Lisbon'],'LX Factory':[38.7035,-9.1788,'LX Factory Lisbon'],
+ 'Rossio station':[38.7143,-9.1409,'Rossio Railway Station Lisbon'],'Pena Palace':[38.7876,-9.3906,'Pena Palace Sintra'],'Quinta da Regaleira':[38.7963,-9.3960,'Quinta da Regaleira Sintra'],'Cascais':[38.6970,-9.4215,'Cascais Portugal'],
+ 'Plaza Mayor':[40.4155,-3.7074,'Plaza Mayor Madrid'],'Mercado de San Miguel':[40.4154,-3.7090,'Mercado de San Miguel Madrid'],'Prado Museum':[40.4138,-3.6921,'Prado Museum Madrid'],'Royal Palace':[40.4180,-3.7143,'Royal Palace of Madrid'],'Retiro Park':[40.4153,-3.6845,'Retiro Park Madrid'],'Reina Sofía':[40.4080,-3.6946,'Reina Sofia Museum Madrid'],'Temple of Debod':[40.4240,-3.7178,'Temple of Debod Madrid'],'El Rastro':[40.4087,-3.7074,'El Rastro Madrid'],'Chocolatería San Ginés':[40.4168,-3.7070,'Chocolateria San Gines Madrid'],'Gran Vía':[40.4203,-3.7058,'Gran Via Madrid'],
+ 'Jemaa el-Fna':[31.6258,-7.9891,'Jemaa el-Fnaa Marrakech'],'Ben Youssef Madrasa':[31.6320,-7.9863,'Ben Youssef Madrasa Marrakech'],'The souks':[31.6300,-7.9880,'Souk Semmarine Marrakech'],'Nomad':[31.6290,-7.9870,'Nomad Marrakech'],'Bahia Palace':[31.6218,-7.9822,'Bahia Palace Marrakech'],'Al Fassia Guéliz':[31.6372,-8.0101,'Al Fassia Gueliz Marrakech'],'Jardin Majorelle':[31.6417,-8.0033,'Jardin Majorelle Marrakech'],'Amal Centre':[31.6400,-8.0157,'Amal Center Gueliz Marrakech'],'Agafay Desert':[31.4500,-8.1900,'Agafay Desert Morocco'],'Le Jardin':[31.6313,-7.9880,'Le Jardin Marrakech medina']
+};
+const days=[
+ {tab:'Day 1',title:'Fly to Lisbon',sub:'Overnight from home. Flight times aren\'t set until you book.',s:[['Evening','Home → Lisbon','Eat before you board and try to sleep; you land the next morning.'],['On the plane','Set your watch to Lisbon time','It helps you stay up until a normal bedtime on Day 2.']],note:'Pack for the smallest airline on the trip. If you skip the extra bag, everything has to fit in one small personal bag.'},
+ {tab:'Day 2',title:'Alfama and a market dinner',sub:'An easy first day. Wear shoes with grip; the hills are steep and slick.',s:[['Morning','Land and drop your bags','Uber or metro into the center. Ask for early check-in.'],['Late morning','Alfama','Wander the oldest streets, with tiles, laundry lines and tiny squares.','Alfama'],['Afternoon','Rest, then sunset at Miradouro da Senhora do Monte','The widest view over the city and castle.','Miradouro da Senhora do Monte'],['7:00p','Dinner at Time Out Market','Many stalls under one roof, so it\'s easy to work around a food rule.','Time Out Market']],note:'It fills up at dinner. Find a seat first, then order.'},
+ {tab:'Day 3',title:'Belém, then fado',sub:'Monasteries, custard tarts and the river.',s:[['9:30a','Jerónimos Monastery','Book a timed ticket and go at opening.','Jerónimos Monastery'],['11:00a','Pastéis de Belém','Warm custard tarts, best eaten on the spot.','Pastéis de Belém'],['12:00p','Belém Tower','The outside view is free.','Belém Tower'],['2:30p','LX Factory','Shops, street art, a famous bookstore and coffee in an old factory.','LX Factory'],['8:00p','Fado dinner in Alfama','Live Portuguese singing by candlelight. Reserve and mention no shellfish.','Alfama']],note:'Most Belém monuments close on Mondays.'},
+ {tab:'Day 4',title:'Sintra day trip',sub:'Fairytale palaces in the hills, 40 minutes by train.',s:[['8:30a','Train from Rossio','Trains run often and take about 40 minutes.','Rossio station'],['10:00a','Pena Palace','About €20. Reach the park gate 45–60 minutes before your palace slot.','Pena Palace'],['1:30p','Quinta da Regaleira','Gardens, tunnels and a spiral well you can walk down.','Quinta da Regaleira'],['Late afternoon','Optional: Cascais','A pretty beach town. Good for a walk and dinner; the water is cold in spring.','Cascais']],note:'Want a beach day instead? Skip Sintra and take the train straight to Cascais.'},
+ {tab:'Day 5',title:'Hello, Madrid',sub:'Short flight, then tapas and a night out.',s:[['Morning','Lisbon → Madrid','Madrid is one hour ahead of Lisbon.'],['Afternoon','Plaza Mayor and the old center','Drop your bags and walk.','Plaza Mayor'],['6:00p','Prado Museum, free hours','Free 6:00–8:00p Mon–Sat. Line up early, or pay €15 to go sooner.','Prado Museum'],['9:00p','Tapas at Mercado de San Miguel','Look for olives, tortilla and croquetas. Ask which plates have prawns.','Mercado de San Miguel'],['Late','Drinks around Gran Vía','Rooftop bars, then La Latina or Malasaña.','Gran Vía']],note:'Dinner before 8:30p is early here. Have a snack around 6:00p.'},
+ {tab:'Day 6',title:'Palace, park and sunset',sub:'The one full Madrid day.',s:[['10:00a','Royal Palace','€18. Book a timed ticket.','Royal Palace'],['1:30p','Paella lunch','Order chicken or vegetable, and ask about shrimp stock.'],['3:30p','Retiro Park','Rent a rowboat and see the Crystal Palace from outside.','Retiro Park'],['5:30p','Reina Sofía','Home of Picasso\'s Guernica.','Reina Sofía'],['8:30p','Sunset at the Temple of Debod','A real Egyptian temple with a skyline view.','Temple of Debod'],['10:30p','Flamenco or a night out','Reserve a small tablao if you want a show.']],note:'If you\'d rather shop, swap Reina Sofía for Salamanca or Fuencarral.'},
+ {tab:'Day 7',title:'Market morning, Marrakech night',sub:'The order depends on your flight time.',s:[['9:00a','El Rastro flea market','Sundays until about 3:00p. Skip it if you fly before mid-afternoon.','El Rastro'],['Midday','Madrid → Marrakech','About 2 hours. Marrakech is one hour behind Madrid.'],['On arrival','Riad pickup','Have the riad send a driver. Cars can\'t reach many medina doors.'],['Evening','Jemaa el-Fna','Food stalls, drummers and rooftop mint tea.','Jemaa el-Fna']],note:'Get some dirhams at the airport. Small shops and taxis want cash.'},
+ {tab:'Day 8',title:'Medina, souks and palaces',sub:'Start early, before the heat and tour groups.',s:[['9:00a','Ben Youssef Madrasa','Carved cedar, stucco and tile around a still pool.','Ben Youssef Madrasa'],['10:30a','The souks','Lanterns, leather, rugs, spices and silver. Start low and haggle kindly.','The souks'],['1:00p','Lunch at Nomad','Modern Moroccan food on a rooftop.','Nomad'],['3:00p','Bahia Palace','Painted ceilings and courtyards.','Bahia Palace'],['5:00p','Hammam and massage','Book a session at your riad or a spa.'],['8:00p','Dinner at Al Fassia Guéliz','Run by women and known for slow lamb shoulder. Reserve.','Al Fassia Guéliz']],note:'Al Fassia closes on Tuesdays, so plan around that.'},
+ {tab:'Day 9',title:'Blue garden, desert sunset',sub:'A slow morning before the Agafay.',s:[['8:30a','Jardin Majorelle','Cobalt villa and cactus garden. Tickets are sold online only.','Jardin Majorelle'],['12:30p','Lunch at the Amal Centre','Home cooking at a non-profit that trains women.','Amal Centre'],['2:00p','Pool or riad break','You\'ll be out late.'],['4:30p','Agafay Desert sunset','Camel ride, dinner and music. Group trips run roughly $25–$60 each.','Agafay Desert']],note:'Agafay is a rocky desert, not Sahara dunes. The Sahara needs at least two extra nights.'},
+ {tab:'Day 10',title:'Last souk run, back to Madrid',sub:'One more night in Spain before the flight home.',s:[['Morning','Breakfast on the riad roof','Then pick up the gifts you kept thinking about.'],['Late morning','Le Jardin','Coffee or an early lunch in a green courtyard, if your flight allows.','Le Jardin'],['Afternoon','Marrakech → Madrid','Arrive 3 hours early; airport lines can be slow.'],['Evening','Churros at San Ginés','A classic late-night finish. Stay central or near the airport.','Chocolatería San Ginés']],note:'This flight is on a separate ticket, so keep the Madrid night even if a same-day connection looks possible.'},
+ {tab:'Day 11',title:'Fly home',sub:'Madrid to home, connecting in Lisbon.',s:[['Morning','Breakfast near your hotel','Coffee and pan con tomate.'],['3 hours before','Madrid airport','Check which terminal your airline uses that day.'],['Afternoon or evening','Land at home','You gain back the hours you lost on the way out.']],note:'Leave the next day open if you can. It makes the first day back much easier.'}
+];
+const C=[['Lisbon',38.72,-9.14,'3 nights · Days 2–5'],['Madrid',40.417,-3.704,'2 nights Days 5–7, 1 night Day 10'],['Marrakech',31.629,-7.989,'3 nights · Days 7–10'],['Home',39.8,-98.6,'Sample home base']];
+const views=['Whole trip','Spain, Portugal & Morocco','Lisbon','Madrid','Marrakech'];
+let showMap=()=>{};
+if(window.L&&typeof LAND!=="undefined"){
+ const map=L.map('m',{scrollWheelZoom:false,dragging:!L.Browser.mobile,zoomSnap:.25,minZoom:1.5,maxZoom:16,attributionControl:false,maxBounds:[[5,-120],[66,40]]});
+ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ LAND.forEach(f=>L.geoJSON(f.g,{interactive:false,style:{className:'land'+(f.n?' hot':''),fillOpacity:1}}).addTo(map));
+ L.control.scale().addTo(map);
+ const g=L.layerGroup().addTo(map);
+ const arc=(a,b,k)=>{const o=[];for(let i=0;i<=40;i++){const t=i/40,h=Math.sin(Math.PI*t)*k;o.push([a[0]+(b[0]-a[0])*t+h,a[1]+(b[1]-a[1])*t+(k<9?h*.6:0)])}return o};
+ const pin=(p,t,c)=>L.marker(p,{icon:L.divIcon({className:'pin '+(c||''),html:t}),title:String(t),keyboard:true});
+ const line=(a,b,k,c,t)=>L.polyline(arc(a,b,k),{className:c,smoothFactor:0}).bindPopup(t).addTo(g);
+ const [li,ma,mk,nw]=C.map(c=>[c[1],c[2]]);
+ const fit=(b,o)=>map.fitBounds(b,{padding:[42,42],animate:!calm,...o});
+ const route=wide=>{
+  g.clearLayers();
+  line(nw,li,9,'fly','<b>Day 1</b> Home → Lisbon');line(li,ma,.8,'fly','<b>Day 5</b> Lisbon → Madrid');line(ma,mk,1.2,'fly','<b>Day 7</b> Madrid → Marrakech');
+  line(mk,ma,-1.2,'ret','<b>Day 10</b> Marrakech → Madrid');line(ma,li,-.8,'ret','<b>Day 11</b> Madrid → Lisbon connection');line(li,nw,-4,'ret','<b>Day 11</b> Lisbon → Home');
+  C.forEach((c,i)=>{const m=pin([c[1],c[2]],['1','2','3','✈'][i],'city').bindPopup(`<b>${c[0]}</b><br>${c[3]}`).addTo(g);if(!wide||i==3)m.bindTooltip(c[0],{permanent:true,direction:i==0?'left':'right',offset:[i==0?-14:14,0]})});
+  fit(wide?[nw,ma,mk,[52,-40]]:[li,ma,mk]);
+  $('key').innerHTML='<span>Solid: outbound</span><span>Dashed: heading home</span><span>Tap a line or pin for details. Pinch or use + and − to zoom.</span>';
+ };
+ const far=['Pena Palace','Quinta da Regaleira','Cascais','Agafay Desert'];
+ const pins=(names,walk)=>{
+  g.clearLayers();const pts=names.map(n=>P[n]);
+  if(walk&&pts.length>1)L.polyline(pts.map(p=>[p[0],p[1]]),{className:'walk'}).addTo(g);
+  names.forEach((n,i)=>pin([P[n][0],P[n][1]],i+1).bindPopup(`<b>${n}</b><br>${days.filter(d=>d.s.some(s=>s[3]==n)).map(d=>d.tab).join(', ')}<br><a href="${gm(P[n][2])}" target="_blank" rel="noopener">Open in Google Maps ↗</a>`).addTo(g));
+  fit((walk?names:names.filter(n=>!far.includes(n))).map(n=>[P[n][0],P[n][1]]),{maxZoom:15});
+  $('key').innerHTML=names.map((n,i)=>`<span><b>${i+1}</b> ${n}${!walk&&far.includes(n)?' (zoom out)':''}</span>`).join('');
+ };
+ const inCity=c=>Object.keys(P).filter(n=>{const x=P[n];return c==1?x[0]>38&&x[0]<39:c==2?x[0]>40:x[0]<32});
+ const view=i=>{[...$('views').children].forEach((b,j)=>b.setAttribute('aria-pressed',i==j));i==0?route(true):i==1?route(false):pins(inCity(i-1),false)};
+ $('views').innerHTML=views.map((v,i)=>`<button type="button" aria-pressed="false" data-i="${i}">${v.replace('&','&amp;')}</button>`).join('');
+ $('views').onclick=e=>{const b=e.target.closest('button');if(b)view(+b.dataset.i)};
+ showMap=names=>{[...$('views').children].forEach(b=>b.setAttribute('aria-pressed',false));window.scrollTo({top:$('route').offsetTop,behavior:calm?'auto':'smooth'});pins(names,true)};
+ map.setView([38,-30],3);view(1);
+}else $('m').textContent='The map could not load. The Google Maps links below still work.';
+$('tabs').innerHTML=days.map((d,i)=>`<button type="button" data-i="${i}">${d.tab}</button>`).join('');
+const show=i=>{
+ [...$('tabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',i==j));
+ const d=days[i],n=[...new Set(d.s.map(s=>s[3]).filter(Boolean))];
+ $('dp').innerHTML=`<div class="day"><h3>${d.title}</h3><p class="sub">${d.sub}</p>${n.length?`<div class="acts"><button type="button" id="sm">Show this day on the map</button>${n.length>1?`<a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/${n.map(x=>encodeURIComponent(P[x][2])).join('/')}">Google Maps directions ↗</a>`:''}</div>`:''}<ul class="stops">${d.s.map(([t,a,p,q])=>`<li><div class="t">${t}</div><div class="n">${a} ${q?ml(P[q][2],q):''}</div><p>${p}</p></li>`).join('')}</ul><p class="note">${d.note}</p></div>`;
+ if(n.length)$('sm').onclick=()=>showMap(n);
+};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};show(1);
+const chk=(k,l)=>l.map(([t,s],i)=>`<li><label>${cb(k+i)}<span><b>${t}</b>${s?`<small>${s}</small>`:''}</span></label></li>`).join('');
+$('bl').innerHTML=chk('b',[['Agree on the trip and get the time off','Eleven days, including one weekend.'],['Round trip with a Lisbon stopover','Home to Madrid, Days 1–11. Confirm the final price first.'],['Madrid ↔ Marrakech flights','Days 7 and 10. Add bags while booking.'],['Lisbon hotel, 3 nights','Days 2–5. Baixa, Chiado or Príncipe Real.'],['Madrid hotel, 2 nights + 1 night','Days 5–7 and 10–11. Centro, Las Letras or Malasaña.'],['Marrakech riad, 3 nights','Days 7–10. Ask for airport pickup.'],['Jerónimos and Pena Palace tickets','Timed entry, Days 3 and 4.'],['Royal Palace of Madrid','Timed entry, Day 6.'],['Jardin Majorelle','Day 9. Use only the official site.'],['Agafay sunset dinner','Day 9. Pick free cancellation.'],['Fado dinner, Al Fassia and hammam','Reserve a week or two ahead.'],['ETIAS check','Look again a month before you fly.']]);
+$('br').innerHTML=chk('p',['Passports with a blank page','Bags that fit the strictest airline','Walking shoes with grip','Light jacket for windy evenings','Light clothes that cover shoulders and knees','Swimsuit for the riad pool','Sunscreen and sunglasses','Plug adapter, types C, E and F','Portable charger','Card with no foreign fees','Some euros and dirhams','Tissues and hand sanitizer'].map(x=>[x]));
+$('eg').innerHTML=Object.entries({Lisbon:[['Time Out Market','Many stalls, easy with food rules'],['Pastéis de Belém','Custard tarts'],['Ponto Final','Riverside tables across the ferry'],['Landeau Chocolate','Famous chocolate cake']],
+ Madrid:[['Mercado de San Miguel','Tapas stalls; ask about prawns'],['La Barraca','Paella; ask for chicken or vegetable'],['Casa Dani','Tortilla'],['Chocolatería San Ginés','Churros and hot chocolate'],['Sobrino de Botín','Historic; known for roasts']],
+ Marrakech:[['Nomad','Rooftop, modern Moroccan'],['Al Fassia Guéliz','Lamb shoulder; closed Tuesdays'],['Le Jardin','Green courtyard in the medina'],['Amal Centre','Home-style lunch'],['Café des Épices','Mint tea over the spice square']]
+}).map(([c,l],j)=>`<div><h3>${c}</h3><ul>${l.map(([n,s],i)=>`<li><label>${cb('e'+j+i)}<span><b>${n}</b><small>${s}</small></span></label>${ml(n+' '+c,n)}</li>`).join('')}</ul></div>`).join('');
+}
+</script>
+</body>
+</html>

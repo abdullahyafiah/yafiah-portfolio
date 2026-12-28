@@ -77,32 +77,13 @@ section.work{padding:20px 0 70px}
 .frame{border:1px solid var(--line);border-radius:18px;background:var(--cream);padding:clamp(16px,3vw,26px)}
 .caption{font-size:13.5px;color:var(--muted);margin:12px 2px 0}
 
-/* ---- mystery demo ---- */
-#g h4{font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:23px}
-#g p{margin:8px 0 0}#g .say{font-family:'Source Serif 4',Georgia,serif;font-size:21px;line-height:1.4}
-#g .who{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-#g .who button{display:grid;gap:2px;text-align:left;padding:14px;min-height:48px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:700 16px Inter,sans-serif;cursor:pointer}
-#g .who button small{font-weight:400;font-size:13px;color:var(--muted)}
-#g .who button:hover,#g .st:hover{border-color:var(--ox)}
-#g label{display:block;font-weight:700;margin:18px 0 4px}
-#g .hint{color:var(--muted);font-size:14px;margin:0 0 8px}
-#g .in{display:flex;flex-wrap:wrap;gap:10px}
-#g input{font:16px Inter,sans-serif;min-height:48px;flex:1 1 150px;max-width:220px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink)}
-#g button.go{font:700 15px Inter,sans-serif;min-height:48px;padding:0 22px;border-radius:12px;border:2px solid var(--ox);background:var(--ox);color:#fff;cursor:pointer}
-#g button.go:hover{background:var(--ox-d);border-color:var(--ox-d)}
-#g .again{margin-top:14px;background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:12px;min-height:44px;padding:0 16px;font:600 14px Inter,sans-serif;cursor:pointer}
-#g ul{margin:10px 0 0;padding-left:20px}#g li{margin:4px 0}
-#er{color:var(--ox);font-weight:600;min-height:1.5em;margin-top:8px}
-
 /* ---- trips demo ---- */
 .tabrow{display:flex;flex-wrap:wrap;gap:8px}
 .tabrow button{font:600 14px Inter,sans-serif;min-height:44px;padding:8px 16px;border-radius:40px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
 .tabrow button:hover{border-color:var(--ox)}
 .tabrow button[aria-pressed=true]{background:var(--ox);border-color:var(--ox);color:#fff}
 .embed-frame{margin-top:14px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
-.embed-frame.live{height:min(660px,82vh)}
-#tripembed{width:100%;height:100%}
-#tripembed a{display:inline-block;padding:16px;color:var(--ox);font-weight:600}
+.embed-frame iframe{display:block;width:100%;height:min(700px,82vh);border:0}
 
 /* footer */
 footer{background:#241f1c;color:#e7ded2;padding:56px 0}
@@ -113,6 +94,8 @@ footer .btn{border-color:#e7ded2;color:#e7ded2}
 footer .btn.f{background:#e7ded2;color:#241f1c;border-color:#e7ded2}
 footer .btn:hover{background:#fff;color:#241f1c;border-color:#fff}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Jost:wght@400;500;700&family=Monoton&family=Playfair+Display:ital,wght@0,700;1,500&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mystery-demo.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -163,13 +146,13 @@ footer .btn:hover{background:#fff;color:#241f1c;border-color:#fff}
   </div>
   <p class="note-ai">Concept, requirements and testing by me. Code generated with Claude.</p>
   <div class="demo-wrap" id="trips">
-   <p class="demo-cap">Demo: two of the trip pages. Sample data stands in for my own bookings.</p>
+   <p class="demo-cap">Demo: two of the trip pages, running right here. Sample data stands in for my own bookings.</p>
    <div class="tabrow" id="triptabs" role="group" aria-label="Choose a trip">
-    <button type="button" data-slug="https://claude.ai/artifact/7rscjTGDaX1q8pKgjSMU7J" aria-pressed="true">Antigua, Guatemala</button>
-    <button type="button" data-slug="https://claude.ai/artifact/GEnwcYVUk9daK4pZVPfEaG" aria-pressed="false">Lisbon · Madrid · Marrakech</button>
+    <button type="button" data-src="trips/antigua.html" aria-pressed="true">Antigua, Guatemala</button>
+    <button type="button" data-src="trips/lisbon-madrid-marrakech.html" aria-pressed="false">Lisbon · Madrid · Marrakech</button>
    </div>
-   <div class="embed-frame"><div id="tripembed" role="region" aria-label="Trip hub demo"><a href="https://claude.ai/artifact/7rscjTGDaX1q8pKgjSMU7J" target="_blank" rel="noopener">Open the Antigua trip hub ↗</a></div></div>
-   <p class="caption">Prefer it full-screen? <a id="tripopen" href="https://claude.ai/artifact/7rscjTGDaX1q8pKgjSMU7J" target="_blank" rel="noopener" style="color:var(--ox);font-weight:600">Open the current trip in its own page ↗</a></p>
+   <div class="embed-frame"><iframe id="tripframe" src="trips/antigua.html" title="Antigua, Guatemala trip hub demo" loading="lazy"></iframe></div>
+   <p class="caption">Prefer it full-screen? <a id="tripopen" href="trips/antigua.html" target="_blank" rel="noopener" style="color:var(--ox);font-weight:600">Open the current trip in its own page ↗</a></p>
   </div>
  </article>
 
@@ -193,8 +176,8 @@ footer .btn:hover{background:#fff;color:#241f1c;border-color:#fff}
   </div>
   <p class="note-ai">Concept, design and testing by me. Code generated with Claude.</p>
   <div class="demo-wrap" id="play">
-   <p class="demo-cap">Playable demo: a short sample mystery with made-up guests, not the real party.</p>
-   <div class="frame"><div id="g"></div></div>
+   <p class="demo-cap">Playable demo: a sample mystery in the style of the party game, with a made-up story and guests. Takes about three minutes.</p>
+   <div id="g"><noscript>This demo needs JavaScript.</noscript></div>
   </div>
  </article>
 </div></section>
@@ -209,52 +192,15 @@ footer .btn:hover{background:#fff;color:#241f1c;border-color:#fff}
  </div>
 </div></footer>
 
+<script src="mystery-demo.js"></script>
 <script>
+/* Trip hub tabs: load the chosen demo in the frame */
 {
-const $=i=>document.getElementById(i);
-let S={step:'pick',me:'',vote:''};
-
-/* ---------- mystery demo ---------- */
-const P={
- Alex:['The singer','You slipped outside in the rain at 9:52 to make a phone call. You’d rather no one asked who you called.'],
- Bea:['The manager','You were on stage from 9:45 to 10:05. You lent out your spare key tonight, and you’re worried about it.'],
- Carlo:['The bartender','You never left the bar. You saw two people come back in from the rain.'],
- Dot:['The photographer','You did it. You borrowed the spare key, carried the record out to the wet terrace for one perfect photo, and dropped it in the pool.']};
-const btn=(a,t,c='')=>`<button type="button" data-a="${a}" class="${c}">${t}</button>`;
-const form=(l,h)=>`<form id="f" novalidate><label for="q">${l}</label><p class="hint" id="h">${h}</p><div class="in"><input id="q" autocomplete="off" autocapitalize="off" aria-describedby="h er"><button class="go">Open</button></div><p id="er" role="alert"></p></form><button type="button" class="again" data-a="again">Choose someone else</button>`;
-const V={
- pick:()=>`<h4 tabindex="-1">The missing gold record</h4><p>The Marigold Club’s gold record vanished at 10:00. Who are you tonight?</p><div class="who">${Object.keys(P).map(n=>btn('me:'+n,`${n}<small>${P[n][0]}</small>`)).join('')}</div>`,
- pin:()=>`<h4 tabindex="-1">Hello, ${S.me}</h4><p>${P[S.me][0]} at the Marigold Club.</p>${form('Your PIN','Try 1979 for this sample.')}`,
- secret:()=>`<h4 tabindex="-1">Your secret</h4><p class="say">${P[S.me][1]}</p><p>Keep it to yourself. Listen for the host to say the password.</p>${form('Password','The host says: “Encore!”')}`,
- clues:()=>`<h4 tabindex="-1">The clues</h4><ul><li><b>The case:</b> opened with a key, not forced. Only Bea’s key and her spare fit it.</li><li><b>The floor:</b> wet footprints beside the case. The rain started at 9:50.</li><li><b>The stage:</b> 60 people watched Bea speak from 9:45 to 10:05.</li><li><b>The key book:</b> “Spare key out at 9:30, for photos.”</li></ul><p><b>Who took the record?</b></p><div class="who">${Object.keys(P).map(n=>btn('vote:'+n,n)).join('')}</div>`,
- end:()=>`<h4 tabindex="-1">${S.vote=='Dot'?'You got it. It was Dot.':`Not ${S.vote}. It was Dot.`}</h4><p>Dot borrowed the spare key for photos and came back in with wet shoes. Alex was out in the rain too, but had no key. Bea had a key, but was on stage.</p><button type="button" class="again" data-a="again">Play again</button>`};
-const mgame=f=>{$('g').innerHTML=V[S.step]();if(f){const h=$('g').querySelector('h4');h&&h.focus()}};
-$('g').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const [a,v]=b.dataset.a.split(':');if(a=='me'){S.me=v;S.step='pin'}else if(a=='vote'){S.vote=v;S.step='end'}else{S.step='pick'}mgame(1)});
-$('g').addEventListener('submit',e=>{e.preventDefault();const v=$('q').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');const ok=S.step=='pin'?'1979':'encore';if(v==ok){S.step=S.step=='pin'?'secret':'clues';mgame(1)}else $('er').textContent='That doesn’t match. Check the hint and try again.'});
-
-const start=d=>{if(d&&d.step)S={...S,...d};mgame();};
-const hot=window.claude&&window.claude.hot;
-if(hot&&hot.snapshot)hot.snapshot(()=>S);
-if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);
+const tabs=document.getElementById('triptabs'),frame=document.getElementById('tripframe'),full=document.getElementById('tripopen');
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.getAttribute('aria-pressed')=='true')return;
+ [...tabs.children].forEach(x=>x.setAttribute('aria-pressed',x===b));
+ frame.title=b.textContent+' trip hub demo';frame.src=full.href=b.dataset.src});
 }
-</script>
-<script type="module">
-/* Trip hub demos. Inside Claude they embed live; anywhere else they show as links. */
-const el=document.getElementById('tripembed'),tabs=document.getElementById('triptabs'),open=document.getElementById('tripopen');
-const call=slug=>({server:'Artifacts',tool:'render_artifact',input:{slug},editable:false,theme:'light'});
-let embed=null,handle=null;
-try{embed=await claude.use('embed')}catch(e){}
-const names={'7rscjTGDaX1q8pKgjSMU7J':'Antigua','GEnwcYVUk9daK4pZVPfEaG':'Lisbon, Madrid and Marrakech'};
-const link=slug=>{el.parentElement.classList.remove('live');const n=names[slug.split('/').pop()]||'trip';el.innerHTML='<a href="'+slug+'" target="_blank" rel="noopener">Open the '+n+' trip hub ↗</a>'};
-async function go(slug){
- if(open)open.href=slug;
- if(!embed){link(slug);return}
- el.parentElement.classList.add('live');
- try{if(!handle)handle=await embed.render(el,call(slug));else await handle.update(call(slug))}
- catch(e){link(slug)}
-}
-if(tabs)tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...tabs.children].forEach(x=>x.setAttribute('aria-pressed',x===b));go(b.dataset.slug)});
-go(document.querySelector('#triptabs button[aria-pressed=true]').dataset.slug);
 </script>
 </body>
 </html>
