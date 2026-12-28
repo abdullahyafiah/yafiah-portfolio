@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal Projects | Yafiah Abdullah</title>
+<meta name="description" content="Personal projects by Yafiah Abdullah: travel hubs that hold a whole trip on one page, and Club 24, a murder mystery party game that runs on your phone. Includes a playable demo.">
+<link rel="canonical" href="https://yafiah-abdullah.yafiah-abdul.workers.dev/personal.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --cream:#FAF6EF;--card:#fff;--ink:#241F1C;--muted:#6B5F58;--ox:#7A2A32;--ox-d:#5c1f26;
+ --pink:#F2E1DF;--pink-num:#F2E1DF;--line:#E5DCCB;--chip:#fff;--on:#fff;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,h4{margin:0;line-height:1.08}
+a{color:inherit}
+.disp{font-family:'Bebas Neue',"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.02em;font-weight:400}
+.serif{font-family:'Source Serif 4',Georgia,serif}
+.w{max-width:1080px;margin:0 auto;padding:0 22px}
+.eyebrow{font-family:'Bebas Neue',sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:18px;font-weight:400;color:var(--ox)}
+.btn{display:inline-flex;align-items:center;gap:.4em;font:700 15px Inter,sans-serif;min-height:48px;padding:12px 24px;border-radius:40px;border:2px solid var(--ox);text-decoration:none;cursor:pointer;background:transparent;color:var(--ox)}
+.btn.f{background:var(--ox);color:#fff}
+.btn:hover{background:var(--ox-d);border-color:var(--ox-d);color:#fff}
+:focus-visible{outline:3px solid var(--ox);outline-offset:3px}
+[tabindex="-1"]:focus{outline:0}
+.skip{position:absolute;left:14px;top:-60px;background:var(--ox);color:#fff;padding:10px 16px;border-radius:0 0 10px 10px;z-index:60;text-decoration:none}
+.skip:focus{top:0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* header */
+header.top{position:sticky;top:0;z-index:50;background:rgba(250,245,238,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .w{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.logo{font-family:'Bebas Neue',sans-serif;text-transform:uppercase;letter-spacing:.03em;font-weight:400;font-size:34px;line-height:1;text-decoration:none;color:var(--ink)}
+nav.links{display:flex;gap:26px;align-items:center}
+nav.links a{text-decoration:none;color:var(--muted);font-size:15px}
+nav.links a:hover{color:var(--ink)}
+nav.links a.here{color:var(--ink);font-weight:600;border-bottom:2px solid var(--ox);padding-bottom:3px}
+@media(max-width:760px){nav.links a.hideable{display:none}}
+
+/* hero */
+.hero{padding:64px 0 46px}
+.hero h1{font-size:clamp(46px,8vw,78px);margin:14px 0 0;max-width:15ch}
+.hero p{font-size:19px;color:var(--muted);max-width:60ch;margin:20px 0 0}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);text-decoration:none;font-size:15px;margin-top:26px}
+.back:hover{color:var(--ox)}
+
+/* work */
+section.work{padding:20px 0 70px}
+.work>.w>h2{font-size:clamp(26px,4vw,38px);margin-bottom:8px}
+.work>.w>p.lead{color:var(--muted);max-width:60ch;margin:0 0 30px}
+.case{position:relative;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:40px clamp(22px,4vw,54px);margin-top:28px;overflow:hidden}
+.num{position:absolute;top:18px;right:30px;font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:clamp(70px,11vw,120px);color:var(--pink-num);line-height:1;pointer-events:none}
+.case h3.title{font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:clamp(26px,3.6vw,36px);max-width:20ch;position:relative}
+.pill{display:inline-block;margin-top:16px;background:var(--pink);color:var(--ox-d);font:600 13px Inter,sans-serif;padding:6px 14px;border-radius:30px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 30px;margin:24px 0 20px;font-size:15px;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:700;margin-right:8px}
+.hr{height:1px;background:var(--line);margin:0 0 26px}
+.rows{display:grid;gap:22px}
+.field{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 28px;align-items:start}
+.field>.lab{font-size:14px;color:var(--muted);padding-top:2px}
+.field p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);border-radius:10px;padding:7px 13px;font-size:14px;background:var(--chip)}
+.note-ai{font-size:14px;color:var(--muted);font-style:italic;margin:4px 0 0}
+@media(max-width:620px){.field{grid-template-columns:1fr;gap:4px}.field>.lab{font-weight:600;letter-spacing:.04em;font-size:13px}}
+
+/* demo frame */
+.demo-wrap{margin-top:30px}
+.demo-cap{font-size:14px;color:var(--muted);margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.demo-cap::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ox)}
+.frame{border:1px solid var(--line);border-radius:18px;background:var(--cream);padding:clamp(16px,3vw,26px)}
+.caption{font-size:13.5px;color:var(--muted);margin:12px 2px 0}
+
+/* ---- mystery demo ---- */
+#g h4{font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:23px}
+#g p{margin:8px 0 0}#g .say{font-family:'Source Serif 4',Georgia,serif;font-size:21px;line-height:1.4}
+#g .who{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+#g .who button{display:grid;gap:2px;text-align:left;padding:14px;min-height:48px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:700 16px Inter,sans-serif;cursor:pointer}
+#g .who button small{font-weight:400;font-size:13px;color:var(--muted)}
+#g .who button:hover,#g .st:hover{border-color:var(--ox)}
+#g label{display:block;font-weight:700;margin:18px 0 4px}
+#g .hint{color:var(--muted);font-size:14px;margin:0 0 8px}
+#g .in{display:flex;flex-wrap:wrap;gap:10px}
+#g input{font:16px Inter,sans-serif;min-height:48px;flex:1 1 150px;max-width:220px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+#g button.go{font:700 15px Inter,sans-serif;min-height:48px;padding:0 22px;border-radius:12px;border:2px solid var(--ox);background:var(--ox);color:#fff;cursor:pointer}
+#g button.go:hover{background:var(--ox-d);border-color:var(--ox-d)}
+#g .again{margin-top:14px;background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:12px;min-height:44px;padding:0 16px;font:600 14px Inter,sans-serif;cursor:pointer}
+#g ul{margin:10px 0 0;padding-left:20px}#g li{margin:4px 0}
+#er{color:var(--ox);font-weight:600;min-height:1.5em;margin-top:8px}
+
+/* ---- trips demo ---- */
+.tabrow{display:flex;flex-wrap:wrap;gap:8px}
+.tabrow button{font:600 14px Inter,sans-serif;min-height:44px;padding:8px 16px;border-radius:40px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.tabrow button:hover{border-color:var(--ox)}
+.tabrow button[aria-pressed=true]{background:var(--ox);border-color:var(--ox);color:#fff}
+.embed-frame{margin-top:14px;border:1px solid var(--line);border-radius:16px;overflow:hidden;height:min(660px,82vh);background:#fff}
+#tripembed{width:100%;height:100%}
+#tripembed a{display:inline-block;padding:16px;color:var(--ox);font-weight:600}
+
+/* footer */
+footer{background:#241f1c;color:#e7ded2;padding:56px 0}
+footer h2{font-size:clamp(26px,4vw,38px)}
+footer p{color:#b4aa9c;max-width:56ch;margin:14px 0 26px}
+footer .row{display:flex;flex-wrap:wrap;gap:12px}
+footer .btn{border-color:#e7ded2;color:#e7ded2}
+footer .btn.f{background:#e7ded2;color:#241f1c;border-color:#e7ded2}
+footer .btn:hover{background:#fff;color:#241f1c;border-color:#fff}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top"><div class="w">
+ <a class="logo" href="index.html">Yafiah Abdullah</a>
+ <nav class="links" aria-label="Site">
+  <a class="hideable" href="index.html#work">Work</a>
+  <a class="hideable" href="index.html#about">About</a>
+  <a class="hideable" href="index.html#contact">Contact</a>
+  <a class="here" href="#main" aria-current="page">Personal</a>
+ </nav>
+</div></header>
+
+<main id="main" tabindex="-1">
+<section class="hero"><div class="w">
+ <p class="eyebrow">Personal Projects</p>
+ <h1 class="disp">Things I build for myself</h1>
+ <p>Outside of work I design and build small products by directing Claude, an AI assistant. I set the goals, make the calls and test the result; the code is AI-generated. These two started from real needs: traveling solo and safely, and running a party without the stress.</p>
+ <div class="row">
+  <a class="btn f" href="#play">Play the mystery</a>
+  <a class="btn" href="#trips">See the trip hubs</a>
+ </div>
+ <a class="back" href="index.html#work">← Back to my main work</a>
+</div></section>
+
+<section class="work"><div class="w">
+ <h2 class="disp">Selected personal work</h2>
+ <p class="lead">Two projects I directed end to end, in the same format as my work case studies. Each has a demo you can try, with sample data in place of any personal details.</p>
+
+ <!-- 07 Travel hubs -->
+ <article class="case" aria-labelledby="c7">
+  <div class="num serif" aria-hidden="true">07</div>
+  <h3 class="title" id="c7">Travel hubs that hold a whole trip on one page</h3>
+  <span class="pill">Built · 3 trips</span>
+  <div class="meta">
+   <span><b>Role</b>Concept, requirements &amp; testing</span>
+   <span><b>Type</b>Personal Web App / Frontend</span>
+   <span><b>Tools</b>HTML · CSS · JS · AI pair-building (Claude)</span>
+  </div>
+  <div class="hr"></div>
+  <div class="rows">
+   <div class="field"><div class="lab">Challenge</div><p>I was traveling to Mexico City on my own and wanted every detail (flights, plans, places, food notes) in one place I could open offline, with no cell service. I also wanted people I trust to have my itinerary and flight information for safety, and a pile of screenshots was hard to send.</p></div>
+   <div class="field"><div class="lab">What I did</div><p>I built a single mobile page per trip that saves to the home screen and works offline: day-by-day plans, maps for every stop, a booking checklist, a packing list and food notes. One page is easy to send to family before I go.</p></div>
+   <div class="field"><div class="lab">My role</div><p>I came up with the idea from my own safety needs, chose the destinations, stops, pace and what to include, and tested each page on my phone. I reused the format across three trips, improving it each time and adding an interactive route map for the multi-city trip.</p></div>
+   <div class="field"><div class="lab">Approach</div><div class="chips"><span>Mobile-first</span><span>Offline / save to home screen</span><span>Interactive map</span><span>Day-by-day UI</span><span>Shareable for safety</span><span>AI-directed build</span></div></div>
+   <div class="field"><div class="lab">Outcome</div><p>Three trip hubs built: Mexico City, Antigua, and a Lisbon–Madrid–Marrakech plan. I used the Mexico City page on my trip, and the other two are for trips I'm planning. The format turned scattered bookings into one page I could rely on abroad and hand to someone at home.</p></div>
+  </div>
+  <p class="note-ai">Concept, requirements and testing by me. Code generated with Claude.</p>
+  <div class="demo-wrap" id="trips">
+   <p class="demo-cap">Demo: two of the trip pages. Sample data stands in for my own bookings.</p>
+   <div class="tabrow" id="triptabs" role="group" aria-label="Choose a trip">
+    <button type="button" data-slug="https://claude.ai/artifact/7rscjTGDaX1q8pKgjSMU7J" aria-pressed="true">Antigua, Guatemala</button>
+    <button type="button" data-slug="https://claude.ai/artifact/GEnwcYVUk9daK4pZVPfEaG" aria-pressed="false">Lisbon · Madrid · Marrakech</button>
+   </div>
+   <div class="embed-frame"><div id="tripembed" role="region" aria-label="Trip hub demo"><a href="https://claude.ai/artifact/7rscjTGDaX1q8pKgjSMU7J" target="_blank" rel="noopener">Open the Antigua trip hub ↗</a></div></div>
+   <p class="caption">Prefer it full-screen? <a id="tripopen" href="https://claude.ai/artifact/7rscjTGDaX1q8pKgjSMU7J" target="_blank" rel="noopener" style="color:var(--ox);font-weight:600">Open the current trip in its own page ↗</a></p>
+  </div>
+ </article>
+
+ <!-- 08 Club 24 -->
+ <article class="case" aria-labelledby="c8">
+  <div class="num serif" aria-hidden="true">08</div>
+  <h3 class="title" id="c8">Club 24: a murder mystery on your phone</h3>
+  <span class="pill">Built · awaiting first party</span>
+  <div class="meta">
+   <span><b>Role</b>Concept, design &amp; testing</span>
+   <span><b>Type</b>Interactive Web App / Game</span>
+   <span><b>Tools</b>HTML · CSS · JS · AI pair-building (Claude)</span>
+  </div>
+  <div class="hr"></div>
+  <div class="rows">
+   <div class="field"><div class="lab">Challenge</div><p>A printed murder-mystery game ran to dozens of pages of envelopes, clue cards and ballots. As the host I found it confusing, and if the host is confused, the guests will be too.</p></div>
+   <div class="field"><div class="lab">What I did</div><p>I turned it into one web page. Each guest taps their name and uses a PIN to open their own secret; the host says a password aloud and the next part of the story opens. Every line is written out, so no one has to improvise, and the host gets a step-by-step guide.</p></div>
+   <div class="field"><div class="lab">My role</div><p>I set the theme, the cast and how the characters connect, decided to drop the printed game and make it digital and simpler, and steered the revisions, including making the obvious suspect innocent so the mystery was harder to guess.</p></div>
+   <div class="field"><div class="lab">Approach</div><div class="chips"><span>Phone-first flow</span><span>Per-player PINs</span><span>Host-paced reveals</span><span>No-improv scripts</span><span>Tested every path</span><span>AI-directed build</span></div></div>
+   <div class="field"><div class="lab">Outcome</div><p>A full evening that runs from one link, built and ready for its first party. I'll add how it went (turnout, what confused people, whether anyone guessed the killer) once it's been played.</p></div>
+  </div>
+  <p class="note-ai">Concept, design and testing by me. Code generated with Claude.</p>
+  <div class="demo-wrap" id="play">
+   <p class="demo-cap">Playable demo: a short sample mystery with made-up guests, not the real party.</p>
+   <div class="frame"><div id="g"></div></div>
+  </div>
+ </article>
+</div></section>
+</main>
+
+<footer><div class="w">
+ <h2 class="disp">See the rest of my work</h2>
+ <p>These are my personal projects. My accessibility, workflow automation and civic-technology case studies are on my main portfolio.</p>
+ <div class="row">
+  <a class="btn f" href="index.html#work">View my work</a>
+  <a class="btn" href="https://www.linkedin.com/in/yafiahabdul/" target="_blank" rel="noopener">LinkedIn ↗</a>
+ </div>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+let S={step:'pick',me:'',vote:''};
+
+/* ---------- mystery demo ---------- */
+const P={
+ Alex:['The singer','You slipped outside in the rain at 9:52 to make a phone call. You’d rather no one asked who you called.'],
+ Bea:['The manager','You were on stage from 9:45 to 10:05. You lent out your spare key tonight, and you’re worried about it.'],
+ Carlo:['The bartender','You never left the bar. You saw two people come back in from the rain.'],
+ Dot:['The photographer','You did it. You borrowed the spare key, carried the record out to the wet terrace for one perfect photo, and dropped it in the pool.']};
+const btn=(a,t,c='')=>`<button type="button" data-a="${a}" class="${c}">${t}</button>`;
+const form=(l,h)=>`<form id="f" novalidate><label for="q">${l}</label><p class="hint" id="h">${h}</p><div class="in"><input id="q" autocomplete="off" autocapitalize="off" aria-describedby="h er"><button class="go">Open</button></div><p id="er" role="alert"></p></form><button type="button" class="again" data-a="again">Choose someone else</button>`;
+const V={
+ pick:()=>`<h4 tabindex="-1">The missing gold record</h4><p>The Marigold Club’s gold record vanished at 10:00. Who are you tonight?</p><div class="who">${Object.keys(P).map(n=>btn('me:'+n,`${n}<small>${P[n][0]}</small>`)).join('')}</div>`,
+ pin:()=>`<h4 tabindex="-1">Hello, ${S.me}</h4><p>${P[S.me][0]} at the Marigold Club.</p>${form('Your PIN','Try 1979 for this sample.')}`,
+ secret:()=>`<h4 tabindex="-1">Your secret</h4><p class="say">${P[S.me][1]}</p><p>Keep it to yourself. Listen for the host to say the password.</p>${form('Password','The host says: “Encore!”')}`,
+ clues:()=>`<h4 tabindex="-1">The clues</h4><ul><li><b>The case:</b> opened with a key, not forced. Only Bea’s key and her spare fit it.</li><li><b>The floor:</b> wet footprints beside the case. The rain started at 9:50.</li><li><b>The stage:</b> 60 people watched Bea speak from 9:45 to 10:05.</li><li><b>The key book:</b> “Spare key out at 9:30, for photos.”</li></ul><p><b>Who took the record?</b></p><div class="who">${Object.keys(P).map(n=>btn('vote:'+n,n)).join('')}</div>`,
+ end:()=>`<h4 tabindex="-1">${S.vote=='Dot'?'You got it. It was Dot.':`Not ${S.vote}. It was Dot.`}</h4><p>Dot borrowed the spare key for photos and came back in with wet shoes. Alex was out in the rain too, but had no key. Bea had a key, but was on stage.</p><button type="button" class="again" data-a="again">Play again</button>`};
+const mgame=f=>{$('g').innerHTML=V[S.step]();if(f){const h=$('g').querySelector('h4');h&&h.focus()}};
+$('g').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const [a,v]=b.dataset.a.split(':');if(a=='me'){S.me=v;S.step='pin'}else if(a=='vote'){S.vote=v;S.step='end'}else{S.step='pick'}mgame(1)});
+$('g').addEventListener('submit',e=>{e.preventDefault();const v=$('q').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');const ok=S.step=='pin'?'1979':'encore';if(v==ok){S.step=S.step=='pin'?'secret':'clues';mgame(1)}else $('er').textContent='That doesn’t match. Check the hint and try again.'});
+
+const start=d=>{if(d&&d.step)S={...S,...d};mgame();};
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>S);
+if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);
+}
+</script>
+<script type="module">
+/* Trip hub demos. Inside Claude they embed live; anywhere else they show as links. */
+const el=document.getElementById('tripembed'),tabs=document.getElementById('triptabs'),open=document.getElementById('tripopen');
+const call=slug=>({server:'Artifacts',tool:'render_artifact',input:{slug},editable:false,theme:'light'});
+let embed=null,handle=null;
+try{embed=await claude.use('embed')}catch(e){}
+const names={'7rscjTGDaX1q8pKgjSMU7J':'Antigua','GEnwcYVUk9daK4pZVPfEaG':'Lisbon, Madrid and Marrakech'};
+const link=slug=>{const n=names[slug.split('/').pop()]||'trip';el.innerHTML='<a href="'+slug+'" target="_blank" rel="noopener">Open the '+n+' trip hub ↗</a>'};
+async function go(slug){
+ if(open)open.href=slug;
+ if(!embed){link(slug);return}
+ try{if(!handle)handle=await embed.render(el,call(slug));else await handle.update(call(slug))}
+ catch(e){link(slug)}
+}
+if(tabs)tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...tabs.children].forEach(x=>x.setAttribute('aria-pressed',x===b));go(b.dataset.slug)});
+go(document.querySelector('#triptabs button[aria-pressed=true]').dataset.slug);
+</script>
+</body>
+</html>
