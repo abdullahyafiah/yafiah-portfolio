@@ -99,7 +99,8 @@ section.work{padding:20px 0 70px}
 .tabrow button{font:600 14px Inter,sans-serif;min-height:44px;padding:8px 16px;border-radius:40px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
 .tabrow button:hover{border-color:var(--ox)}
 .tabrow button[aria-pressed=true]{background:var(--ox);border-color:var(--ox);color:#fff}
-.embed-frame{margin-top:14px;border:1px solid var(--line);border-radius:16px;overflow:hidden;height:min(660px,82vh);background:#fff}
+.embed-frame{margin-top:14px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.embed-frame.live{height:min(660px,82vh)}
 #tripembed{width:100%;height:100%}
 #tripembed a{display:inline-block;padding:16px;color:var(--ox);font-weight:600}
 
@@ -158,7 +159,7 @@ footer .btn:hover{background:#fff;color:#241f1c;border-color:#fff}
    <div class="field"><div class="lab">What I did</div><p>I built a single mobile page per trip that saves to the home screen and works offline: day-by-day plans, maps for every stop, a booking checklist, a packing list and food notes. One page is easy to send to family before I go.</p></div>
    <div class="field"><div class="lab">My role</div><p>I came up with the idea from my own safety needs, chose the destinations, stops, pace and what to include, and tested each page on my phone. I reused the format across three trips, improving it each time and adding an interactive route map for the multi-city trip.</p></div>
    <div class="field"><div class="lab">Approach</div><div class="chips"><span>Mobile-first</span><span>Offline / save to home screen</span><span>Interactive map</span><span>Day-by-day UI</span><span>Shareable for safety</span><span>AI-directed build</span></div></div>
-   <div class="field"><div class="lab">Outcome</div><p>Three trip hubs built: Mexico City, Antigua, and a Lisbon–Madrid–Marrakech plan. I used the Mexico City page on my trip, and the other two are for trips I'm planning. The format turned scattered bookings into one page I could rely on abroad and hand to someone at home.</p></div>
+   <div class="field"><div class="lab">Outcome</div><p>Three trip hubs built: Mexico City, Antigua, and a Lisbon–Madrid–Marrakech plan. I used the Mexico City page on my trip, and the other two are sample trips. The format turned scattered bookings into one page I could rely on abroad and hand to someone at home.</p></div>
   </div>
   <p class="note-ai">Concept, requirements and testing by me. Code generated with Claude.</p>
   <div class="demo-wrap" id="trips">
@@ -244,10 +245,11 @@ const call=slug=>({server:'Artifacts',tool:'render_artifact',input:{slug},editab
 let embed=null,handle=null;
 try{embed=await claude.use('embed')}catch(e){}
 const names={'7rscjTGDaX1q8pKgjSMU7J':'Antigua','GEnwcYVUk9daK4pZVPfEaG':'Lisbon, Madrid and Marrakech'};
-const link=slug=>{const n=names[slug.split('/').pop()]||'trip';el.innerHTML='<a href="'+slug+'" target="_blank" rel="noopener">Open the '+n+' trip hub ↗</a>'};
+const link=slug=>{el.parentElement.classList.remove('live');const n=names[slug.split('/').pop()]||'trip';el.innerHTML='<a href="'+slug+'" target="_blank" rel="noopener">Open the '+n+' trip hub ↗</a>'};
 async function go(slug){
  if(open)open.href=slug;
  if(!embed){link(slug);return}
+ el.parentElement.classList.add('live');
  try{if(!handle)handle=await embed.render(el,call(slug));else await handle.update(call(slug))}
  catch(e){link(slug)}
 }
