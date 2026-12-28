@@ -63,6 +63,11 @@ function closeLightbox() {
 
 function onLightboxKeydown(e) {
   if (e.key === 'Escape') closeLightbox();
+  // The close button is the only control in the dialog, so keep focus on it.
+  if (e.key === 'Tab') {
+    e.preventDefault();
+    lightboxClose.focus();
+  }
 }
 
 overlay.addEventListener('click', (e) => {
