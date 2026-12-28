@@ -1,5 +1,6 @@
 // Reveal each case study as it scrolls into view
 const cases = document.querySelectorAll('.case');
+document.documentElement.classList.add('reveal');
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) {
@@ -36,7 +37,7 @@ overlay.className = 'lightbox-overlay';
 overlay.setAttribute('role', 'dialog');
 overlay.setAttribute('aria-modal', 'true');
 overlay.setAttribute('aria-label', 'Expanded view');
-overlay.innerHTML = '<button class="lightbox-close" aria-label="Close expanded view">&times;</button><div class="lightbox-content"></div>';
+overlay.innerHTML = '<button class="lightbox-close" aria-label="Close expanded view">&times;</button><div class="lightbox-content" tabindex="0" role="region" aria-label="Expanded image, scrollable"></div>';
 document.body.appendChild(overlay);
 
 const lightboxContent = overlay.querySelector('.lightbox-content');
@@ -48,9 +49,16 @@ function openLightbox(el) {
   lightboxContent.innerHTML = '';
   const clone = el.cloneNode(true);
   clone.removeAttribute('tabindex');
+  clone.removeAttribute('role');
+  clone.removeAttribute('aria-label');
+  if (clone.tagName.toLowerCase() === 'svg') {
+    clone.setAttribute('role', 'img');
+    clone.setAttribute('aria-label', el.getAttribute('aria-label').replace('Expand: ', ''));
+  }
   clone.style.cursor = 'default';
   lightboxContent.appendChild(clone);
   overlay.classList.add('open');
+  lightboxContent.scrollTop = 0;
   lightboxClose.focus();
   document.addEventListener('keydown', onLightboxKeydown);
 }
@@ -63,10 +71,10 @@ function closeLightbox() {
 
 function onLightboxKeydown(e) {
   if (e.key === 'Escape') closeLightbox();
-  // The close button is the only control in the dialog, so keep focus on it.
+  // Keep focus inside: Tab moves between the close button and the scrollable image.
   if (e.key === 'Tab') {
     e.preventDefault();
-    lightboxClose.focus();
+    (document.activeElement === lightboxClose ? lightboxContent : lightboxClose).focus();
   }
 }
 
